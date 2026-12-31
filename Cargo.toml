@@ -1,0 +1,33 @@
+[package]
+name = "netstorm"
+version = "0.1.0"
+edition = "2021"
+authors = ["lalithesh2006"]
+description = "A Rust-powered real-time network observability workbench with eBPF capability detection, live topology visualization, process-level traffic intelligence, DNS analytics, and network event replay."
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/lalithesh2006/netstorm"
+homepage = "https://github.com/lalithesh2006/netstorm"
+keywords = ["networking", "observability", "ebpf", "topology", "cli"]
+categories = ["network-programming", "command-line-utilities", "development-tools"]
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+colored = "2"
+comfy-table = "7"
+petgraph = "0.6"
+rand = "0.8"
+rand_chacha = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net"] }
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[dev-dependencies]
+assert_cmd = "2"
+proptest = "1"
+tempfile = "3"

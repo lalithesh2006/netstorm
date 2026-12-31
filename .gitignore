@@ -1,0 +1,7 @@
+/target
+*.netstorm
+*.html
+.DS_Store
+Thumbs.db
+*.swp
+.env

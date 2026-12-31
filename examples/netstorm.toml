@@ -1,0 +1,32 @@
+[application]
+name = "local-network"
+mode = "live"
+
+[collector]
+ebpf_enabled = true
+process_discovery = true
+dns_observation = true
+capture_payloads = false
+
+[limits]
+max_events_per_second = 50000
+event_buffer_capacity = 10000
+history_retention_minutes = 60
+
+[visualization]
+show_processes = true
+show_external_endpoints = true
+show_dns_edges = true
+show_idle_connections = false
+
+[alerts]
+traffic_spike_multiplier = 3.0
+connection_surge_multiplier = 2.0
+latency_threshold_ms = 250.0
+retransmission_threshold = 5
+idle_connection_seconds = 300
+dns_failure_threshold = 3
+
+[storage]
+enabled = true
+path = "./session.netstorm"

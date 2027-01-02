@@ -134,7 +134,7 @@ pub fn generate_scenario_events(
                     state: ConnectionState::Established,
                     retransmissions: 0,
                 }));
-                if i % 4 == 0 {
+                if i.is_multiple_of(4) {
                     events.push(TelemetryEvent::Dns(DnsEvent {
                         timestamp_ms: ts + 80,
                         pid: Some(3120),
@@ -215,9 +215,9 @@ pub fn generate_scenario_events(
                     encrypted_transport: false,
                 }));
 
-                if i % 3 == 0 {
+                if i.is_multiple_of(3) {
                     let bad = broken_domains[i % broken_domains.len()];
-                    let status = if i % 6 == 0 {
+                    let status = if i.is_multiple_of(6) {
                         DnsStatus::Timeout
                     } else {
                         DnsStatus::NxDomain

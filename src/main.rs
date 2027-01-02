@@ -146,7 +146,7 @@ async fn main() -> Result<()> {
                 "NETSTORM".bright_green().bold()
             );
             for (id, desc) in DEMO_SCENARIOS {
-                println!("  {:<22} {}", id.cyan().bold(), desc);
+                println!("  {:<22} {desc}", id.cyan().bold());
             }
         }
 

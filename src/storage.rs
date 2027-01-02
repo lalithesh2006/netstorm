@@ -63,11 +63,11 @@ impl SessionBundle {
 
         let mut new_nodes: Vec<String> = b_nodes
             .difference(&a_nodes)
-            .map(|s| (*s).to_string())
+            .copied().map(str::to_string)
             .collect();
         let mut removed_nodes: Vec<String> = a_nodes
             .difference(&b_nodes)
-            .map(|s| (*s).to_string())
+            .copied().map(str::to_string)
             .collect();
         new_nodes.sort();
         removed_nodes.sort();

@@ -225,22 +225,18 @@ pub fn print_session_diff(diff: &SessionDiff) {
     tbl.add_row(["RX bytes", &format!("{:+}", diff.delta_rx_bytes)]);
     tbl.add_row(["TX bytes", &format!("{:+}", diff.delta_tx_bytes)]);
     tbl.add_row(["Anomalies", &format!("{:+}", diff.delta_anomalies)]);
-    tbl.add_row([
-        "New nodes",
-        &if diff.new_nodes.is_empty() {
-            "none".into()
-        } else {
-            diff.new_nodes.join(", ")
-        },
-    ]);
-    tbl.add_row([
-        "Removed nodes",
-        &if diff.removed_nodes.is_empty() {
-            "none".into()
-        } else {
-            diff.removed_nodes.join(", ")
-        },
-    ]);
+    let new_nodes = if diff.new_nodes.is_empty() {
+        "none".to_string()
+    } else {
+        diff.new_nodes.join(", ")
+    };
+    let removed_nodes = if diff.removed_nodes.is_empty() {
+        "none".to_string()
+    } else {
+        diff.removed_nodes.join(", ")
+    };
+    tbl.add_row(["New nodes", new_nodes.as_str()]);
+    tbl.add_row(["Removed nodes", removed_nodes.as_str()]);
     println!("\n{tbl}");
 }
 

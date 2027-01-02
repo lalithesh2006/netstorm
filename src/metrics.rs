@@ -1,3 +1,4 @@
+use std::fmt::Write;
 use std::collections::{BTreeMap, HashMap, VecDeque};
 
 use serde::{Deserialize, Serialize};
@@ -237,22 +238,23 @@ impl MetricsEngine {
 
     pub fn render_prometheus(&self, health: &CollectorHealth) -> String {
         let mut out = String::new();
-        out.push_str("# TYPE netstorm_events_processed_total counter\n");
-        out.push_str(&format!("netstorm_events_processed_total {}\n", health.events_processed));
-        out.push_str("# TYPE netstorm_events_dropped_total counter\n");
-        out.push_str(&format!("netstorm_events_dropped_total {}\n", health.events_dropped));
-        out.push_str("# TYPE netstorm_bytes_rx_total counter\n");
-        out.push_str(&format!("netstorm_bytes_rx_total {}\n", self.total_rx_bytes));
-        out.push_str("# TYPE netstorm_bytes_tx_total counter\n");
-        out.push_str(&format!("netstorm_bytes_tx_total {}\n", self.total_tx_bytes));
-        out.push_str("# TYPE netstorm_tcp_retransmissions_total counter\n");
-        out.push_str(&format!("netstorm_tcp_retransmissions_total {}\n", self.total_retransmissions));
+        let _ = writeln!(out, "# TYPE netstorm_events_processed_total counter");
+        let _ = writeln!(out, "netstorm_events_processed_total {}", health.events_processed);
+        let _ = writeln!(out, "# TYPE netstorm_events_dropped_total counter");
+        let _ = writeln!(out, "netstorm_events_dropped_total {}", health.events_dropped);
+        let _ = writeln!(out, "# TYPE netstorm_bytes_rx_total counter");
+        let _ = writeln!(out, "netstorm_bytes_rx_total {}", self.total_rx_bytes);
+        let _ = writeln!(out, "# TYPE netstorm_bytes_tx_total counter");
+        let _ = writeln!(out, "netstorm_bytes_tx_total {}", self.total_tx_bytes);
+        let _ = writeln!(out, "# TYPE netstorm_tcp_retransmissions_total counter");
+        let _ = writeln!(out, "netstorm_tcp_retransmissions_total {}", self.total_retransmissions);
         for p in self.processes.values() {
-            out.push_str(&format!(
-                "netstorm_process_bytes_total{{process=\"{}\"}} {}\n",
+            let _ = writeln!(
+                out,
+                "netstorm_process_bytes_total{{process=\"{}\"}} {}",
                 p.process_name.replace('"', ""),
                 p.bytes_rx + p.bytes_tx
-            ));
+            );
         }
         out
     }
